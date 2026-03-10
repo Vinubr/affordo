@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affordo - Shop Wise, Spend Less</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="brand-text">
+                    <span class="brand-name">Affordo</span>
+                    <span class="brand-tagline">Shop Wise, Spend Less</span>
+                </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#benefits-section" class="nav-link">Why Affordo?</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Shop Smarter, Save More</h1>
+                <p>Compare prices across Amazon, Flipkart, Myntra &amp; AJIO in seconds.</p>
+                <button class="btn btn-primary" onclick="scrollToSection('search-section')">
+                    Start Comparing
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <span class="hero-label">Example</span>
+                    <h3>Nike Air Shoes</h3>
+                    <p>Lowest price found: <strong>₹3,299</strong></p>
+                    <div class="hero-platforms">
+                        <span><i class="fab fa-amazon"></i> Amazon</span>
+                        <span><i class="fas fa-shopping-cart"></i> Flipkart</span>
+                        <span><i class="fas fa-tshirt"></i> Myntra</span>
+                        <span><i class="fas fa-store"></i> AJIO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search-section">
+        <div class="container">
+            <div class="search-tabs">
+                <button class="search-tab active" onclick="switchSearchTab('product')">
+                    <i class="fas fa-box"></i> By Product Name
+                </button>
+                <button class="search-tab" onclick="switchSearchTab('link')">
+                    <i class="fas fa-link"></i> By Product Link
+                </button>
+            </div>
+
+            <!-- Search by product name -->
+            <div id="searchProduct" class="search-tab-content active">
+                <form class="search-bar" action="{{ url_for('results') }}" method="get">
+                    <input
+                        type="text"
+                        name="query"
+                        id="searchInput"
+                        placeholder="Search for a product (e.g. 'iPhone 15 128GB')"
+                        class="search-input"
+                        required
+                    >
+                    <button class="btn btn-search" type="submit">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </form>
+            </div>
+
+            <!-- Search by product link -->
+            <div id="searchLink" class="search-tab-content">
+                <form class="search-bar" action="{{ url_for('results') }}" method="get">
+                    <input
+                        type="url"
+                        name="query"
+                        id="productLinkInput"
+                        placeholder="Paste product link from Amazon, Flipkart, Myntra or AJIO..."
+                        class="search-input"
+                        required
+                    >
+                    <button class="btn btn-search" type="submit">
+                        <i class="fas fa-link"></i> Analyze Price
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section" id="how-it-works">
+        <div class="container">
+            <h2>🚀 How Affordo Works</h2>
+            <p class="section-subtitle">Smart shopping in 4 simple steps</p>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>1. Search</h3>
+                    <p>Enter a product name or paste a product link from any platform.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>2. Compare</h3>
+                    <p>We fetch prices from Amazon, Flipkart, Myntra &amp; AJIO for you.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>3. Find Best Deal</h3>
+                    <p>See which platform offers the lowest price at a glance.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>4. Purchase</h3>
+                    <p>Click through to your chosen platform and finish your purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits-section">
+        <div class="container">
+            <h2>✨ Why Choose Affordo?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Faster Decisions</h3>
+                    <p>Compare prices across platforms in seconds instead of opening many tabs.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Multi-Platform</h3>
+                    <p>Amazon, Flipkart, Myntra &amp; AJIO — all in one view.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safe &amp; Direct</h3>
+                    <p>We never handle payments. You buy directly on trusted sites.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Simple to Use</h3>
+                    <p>Clean UI designed for quick comparisons and easy navigation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h4>About Affordo</h4>
+                <p>Your smart shopping companion to find the best deals across major e-commerce platforms.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Platforms</h4>
+                <ul>
+                    <li><span>Amazon</span></li>
+                    <li><span>Flipkart</span></li>
+                    <li><span>Myntra</span></li>
+                    <li><span>AJIO</span></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#benefits-section">Benefits</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Affordo - Shop Wise, Spend Less. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+/* ===== General ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f6fa;
+    color: #222;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e1e4eb;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+}
+
+.nav-brand i {
+    font-size: 1.6rem;
+    color: #ff6f61;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 1.1rem;
+}
+
+.brand-tagline {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    color: #444;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    width: 0;
+    height: 2px;
+    background: #ff6f61;
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ===== Hero ===== */
+.hero {
+    padding: 3rem 0 2rem;
+}
+
+.small-hero {
+    padding: 2.5rem 0 1.5rem;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 2.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #ff9a8b, #ff6f61);
+    color: #fff;
+    padding: 1.4rem 1.6rem;
+    border-radius: 1.2rem;
+    min-width: 260px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.hero-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.hero-card h3 {
+    margin-top: 0.4rem;
+    font-size: 1.3rem;
+}
+
+.hero-card p {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.hero-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+}
+
+.hero-platforms span {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: #ffffff33;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-primary {
+    background: #ff6f61;
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(255, 111, 97, 0.35);
+}
+
+.btn-primary:hover {
+    background: #ff5a4b;
+}
+
+.btn-search {
+    background: #2c3e50;
+    color: white;
+}
+
+.btn-search:hover {
+    background: #233140;
+}
+
+.btn-outline {
+    border: 1px solid #2c3e50;
+    color: #2c3e50;
+    background: transparent;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+    border-radius: 999px;
+}
+
+.btn-outline:hover {
+    background: #2c3e50;
+    color: #fff;
+}
+
+/* ===== Search Section ===== */
+.search-section {
+    padding: 1.5rem 0 2rem;
+}
+
+.search-tabs {
+    display: inline-flex;
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.25rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1rem;
+}
+
+.search-tab {
+    border: none;
+    background: transparent;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: #555;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.search-tab.active {
+    background: #2c3e50;
+    color: #fff;
+}
+
+.search-bar {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #d0d4e4;
+    font-size: 0.95rem;
+    outline: none;
+    background: #fff;
+}
+
+.search-input:focus {
+    border-color: #ff6f61;
+    box-shadow: 0 0 0 2px rgba(255, 111, 97, 0.15);
+}
+
+.search-tab-content {
+    display: none;
+}
+
+.search-tab-content.active {
+    display: block;
+}
+
+/* ===== Sections Headings ===== */
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    margin-bottom: 1.6rem;
+}
+
+/* ===== Steps / How It Works ===== */
+.how-it-works-section {
+    padding: 2rem 0;
+}
+
+.how-it-works-section h2,
+.benefits-section h2,
+.results-section h2 {
+    text-align: center;
+    margin-bottom: 0.4rem;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.step-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffefe9;
+    color: #ff6f61;
+    margin-bottom: 0.6rem;
+}
+
+/* ===== Benefits ===== */
+.benefits-section {
+    padding: 2rem 0 2.5rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.benefit-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.benefit-card i {
+    font-size: 1.3rem;
+    color: #ff6f61;
+    margin-bottom: 0.4rem;
+}
+
+/* ===== Results Table ===== */
+.results-section {
+    padding: 2rem 0;
+}
+
+.best-deal-card {
+    background: #27ae60;
+    color: #fff;
+    padding: 1.2rem 1.3rem;
+    border-radius: 1rem;
+    margin: 1.2rem 0 1.4rem;
+    text-align: center;
+}
+
+.best-deal-card h3 {
+    margin-bottom: 0.25rem;
+}
+
+.best-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.results-table-wrapper {
+    margin-top: 0.6rem;
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.results-table thead {
+    background: #2c3e50;
+    color: #fff;
+}
+
+.results-table th,
+.results-table td {
+    padding: 0.7rem 0.7rem;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.results-table tbody tr:nth-child(even) {
+    background: #f7f8fc;
+}
+
+.best-row {
+    background: #eafaf1 !important;
+}
+
+.badge-best {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #2ecc71;
+    color: #fff;
+}
+
+.error-text {
+    color: #e74c3c;
+    font-style: italic;
+}
+
+.no-best-price {
+    margin-top: 1rem;
+    text-align: center;
+    color: #e67e22;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: #1d2230;
+    color: #d7d9e5;
+    padding-top: 1.6rem;
+    margin-top: 1.5rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.4rem;
+    padding-bottom: 0.75rem;
+}
+
+.footer-section h4 {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul {
+    list-style: none;
+    margin-top: 0.2rem;
+}
+
+.footer-section li {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.footer-section a {
+    color: #d7d9e5;
+    opacity: 0.8;
+}
+
+.footer-section a:hover {
+    opacity: 1;
+}
+
+.footer-bottom {
+    border-top: 1px solid #343a4f;
+    text-align: center;
+    padding: 0.6rem 0;
+    font-size: 0.85rem;
+    color: #a7abc4;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* Simplest: hide for small screens; you can add a burger menu later */
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: left;
+    }
+
+    .hero-visual {
+        justify-content: flex-start;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .btn-search {
+        width: 100%;
+        justify-content: center;
+    }
+}
